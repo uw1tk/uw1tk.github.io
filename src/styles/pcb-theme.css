@@ -1,0 +1,645 @@
+/* ==========================================================================
+   PCB THEME — solder mask surface, copper traces, x-ray cursor, scrollbars
+   ========================================================================== */
+
+:root {
+  --mask: #09090b;
+  --surface: #111114;
+  --trace: #1f1f24;
+  --gold: #d4af37;
+  --gold-soft: #c5a059;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --signal: #10b981;
+  --hair: rgba(255, 255, 255, 0.08);
+
+  /* Cursor position (updated by PcbBackground via rAF). Off-screen by default. */
+  --mouse-x: -1000px;
+  --mouse-y: -1000px;
+  --xray-radius: 180px;
+
+  /* Rail geometry (signal bus) */
+  --rail-x: 8px;
+  --rail-top: 72px;
+  --rail-bottom: 20px;
+  --nav-h: 64px;
+
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --rail-x: 30px;
+    --rail-top: 96px;
+    --rail-bottom: 32px;
+  }
+}
+
+html {
+  background-color: var(--mask);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   Solder-mask texture: very fine grain + soft vignette (non-interactive)
+   -------------------------------------------------------------------------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 70% at 50% -10%, rgba(212, 175, 55, 0.045), transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+/* --------------------------------------------------------------------------
+   Layout rail container: leaves room for the signal bus on the left
+   -------------------------------------------------------------------------- */
+.container-rail {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-rail {
+    padding-left: 4.75rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1360px) {
+  .container-rail {
+    padding-left: 2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PCB background layers
+   -------------------------------------------------------------------------- */
+.pcb-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.pcb-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pcb-layer--base {
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.35));
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.35));
+}
+
+/* X-ray inspection layer: brighter copper revealed only under the cursor */
+.pcb-layer--xray {
+  opacity: 0;
+  transition: opacity 400ms ease;
+  will-change: mask-position, -webkit-mask-position;
+  -webkit-mask-image: radial-gradient(
+    circle var(--xray-radius) at var(--mouse-x) var(--mouse-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--xray-radius) at var(--mouse-x) var(--mouse-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.pcb-bg[data-xray='on'] .pcb-layer--xray {
+  opacity: 1;
+}
+
+/* Soft lens rim that follows the cursor */
+.pcb-lens {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  background: radial-gradient(
+    circle var(--xray-radius) at var(--mouse-x) var(--mouse-y),
+    rgba(212, 175, 55, 0.035) 0%,
+    rgba(212, 175, 55, 0.015) 60%,
+    transparent 100%
+  );
+}
+
+.pcb-bg[data-xray='on'] .pcb-lens {
+  opacity: 1;
+}
+
+/* Disable x-ray on touch / coarse pointers and for reduced motion */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pcb-layer--xray,
+  .pcb-lens {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Signal bus (left rail)
+   -------------------------------------------------------------------------- */
+.signal-bus {
+  position: fixed;
+  left: var(--rail-x);
+  top: var(--rail-top);
+  bottom: var(--rail-bottom);
+  width: 1px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.signal-bus__svg {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  overflow: visible;
+}
+
+.signal-bus__terminal {
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #3a3a42;
+  background: var(--mask);
+}
+
+.via {
+  position: absolute;
+  left: 50%;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.via__ring {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: var(--mask);
+  border: 1.5px solid #34343c;
+  box-shadow: inset 0 0 0 2px var(--mask);
+  transition: border-color 300ms ease, background-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+}
+
+.via[data-state='passed'] .via__ring {
+  border-color: var(--gold-soft);
+  background: rgba(197, 160, 89, 0.55);
+}
+
+.via[data-state='active'] .via__ring {
+  border-color: var(--gold);
+  background: var(--gold);
+  transform: scale(1.12);
+  box-shadow:
+    inset 0 0 0 2px var(--mask),
+    0 0 0 4px rgba(212, 175, 55, 0.12),
+    0 0 14px 2px rgba(212, 175, 55, 0.35);
+}
+
+.via:hover .via__ring,
+.via:focus-visible .via__ring {
+  border-color: var(--gold);
+}
+
+.via__label {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translate(-4px, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #52525b;
+  opacity: 0;
+  transition: opacity 250ms ease, transform 250ms ease, color 250ms ease;
+}
+
+.via__title {
+  display: none;
+}
+
+.via__stub {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 7px;
+  height: 1px;
+  background: #2a2a31;
+  transition: background-color 250ms ease;
+}
+
+.via[data-state='active'] .via__stub {
+  background: var(--gold);
+}
+
+@media (min-width: 768px) {
+  .via[data-state='active'] .via__label {
+    opacity: 1;
+    transform: translate(0, -50%);
+    color: var(--gold);
+  }
+
+  .via:hover .via__label,
+  .via:focus-visible .via__label {
+    opacity: 1;
+    transform: translate(0, -50%);
+    color: var(--gold);
+    background: rgba(17, 17, 20, 0.96);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 2px;
+    padding: 3px 7px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+  }
+
+  .via:hover .via__title,
+  .via:focus-visible .via__title {
+    display: inline;
+  }
+}
+
+@media (min-width: 1720px) {
+  .via[data-state='active'] .via__title {
+    display: inline;
+  }
+}
+
+@media (max-width: 767px) {
+  .via {
+    width: 16px;
+    height: 16px;
+  }
+
+  .via__ring {
+    width: 7px;
+    height: 7px;
+    border-width: 1px;
+    box-shadow: none;
+  }
+
+  .via[data-state='active'] .via__ring {
+    box-shadow: 0 0 8px 1px rgba(212, 175, 55, 0.35);
+  }
+
+  .via__label,
+  .via__stub {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Datasheet card — hairline frame, gold hover trace, registration corners
+   -------------------------------------------------------------------------- */
+.datasheet-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0) 40%), var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 4px;
+  transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+
+.datasheet-card--interactive:hover,
+.datasheet-card--interactive:focus-within {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.08),
+    0 18px 40px -24px rgba(0, 0, 0, 0.9),
+    0 0 40px -20px rgba(212, 175, 55, 0.25);
+}
+
+/* Corner registration marks */
+.corner-marks::before,
+.corner-marks::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: rgba(255, 255, 255, 0.22);
+  border-style: solid;
+  transition: border-color 250ms ease;
+}
+
+.corner-marks::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 4px;
+}
+
+.corner-marks::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 4px;
+}
+
+.datasheet-card--interactive:hover.corner-marks::before,
+.datasheet-card--interactive:hover.corner-marks::after,
+.datasheet-card--interactive:focus-within.corner-marks::before,
+.datasheet-card--interactive:focus-within.corner-marks::after {
+  border-color: var(--gold);
+}
+
+/* Top header strip of a datasheet module */
+.datasheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--hair);
+  padding: 0.65rem 1rem;
+  background: rgba(255, 255, 255, 0.012);
+}
+
+/* Hairline dotted leader (spec rows) */
+.leader {
+  flex: 1 1 auto;
+  min-width: 12px;
+  height: 1px;
+  margin-inline: 0.5rem;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 4px 1px;
+  background-repeat: repeat-x;
+  align-self: center;
+}
+
+/* Spec table rows */
+.spec-row {
+  position: relative;
+  transition: background-color 200ms ease;
+}
+
+tr.spec-row {
+  position: static;
+}
+
+tr.spec-row > td:first-child {
+  position: relative;
+}
+
+.spec-row:not(tr)::before,
+tr.spec-row > td:first-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 220ms ease;
+}
+
+.spec-row:hover,
+.spec-row:focus-visible,
+.spec-row[data-active='true'] {
+  background-color: rgba(212, 175, 55, 0.04);
+}
+
+.spec-row:not(tr):hover::before,
+.spec-row:not(tr):focus-visible::before,
+.spec-row:not(tr)[data-active='true']::before,
+tr.spec-row:hover > td:first-child::before,
+tr.spec-row:focus-visible > td:first-child::before,
+tr.spec-row[data-active='true'] > td:first-child::before {
+  transform: scaleY(1);
+}
+
+/* Section header indicator */
+.section-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  border: 1.5px solid #3f3f46;
+  transition: all 300ms ease;
+}
+
+.section-indicator[data-active='true'] {
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14), 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.section-rule {
+  height: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04) 70%, transparent);
+}
+
+/* Fine background grid for hero spec block */
+.schematic-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: -1px -1px;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar
+   -------------------------------------------------------------------------- */
+.nav-shell {
+  background: rgba(9, 9, 11, 0.72);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 250ms ease, background-color 250ms ease;
+}
+
+.nav-shell[data-scrolled='true'] {
+  border-bottom-color: var(--hair);
+  background: rgba(9, 9, 11, 0.86);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: -1px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.nav-link[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Focus, selection & scrollbar
+   -------------------------------------------------------------------------- */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #fff;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c33 var(--mask);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mask);
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26262c;
+  border: 2px solid var(--mask);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-soft);
+}
+
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c33 transparent;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Typography refinements
+   -------------------------------------------------------------------------- */
+.display-name {
+  font-size: clamp(2.5rem, 7.2vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.balance {
+  text-wrap: balance;
+}
+
+.pretty {
+  text-wrap: pretty;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Allow long technical tokens to wrap on narrow screens */
+.break-tech {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.5rem 0.875rem;
+  background: var(--gold);
+  color: var(--mask);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  border-radius: 2px;
+  transition: top 200ms ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Print: drop decorative layers */
+@media print {
+  .pcb-bg,
+  .signal-bus,
+  body::before,
+  body::after {
+    display: none !important;
+  }
+}

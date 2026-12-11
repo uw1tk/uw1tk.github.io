@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-mask font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight text-ink;
+  }
+}
+
+@layer components {
+  /* Monospace metadata label (IDs, codes, coordinates) */
+  .mono-label {
+    @apply font-mono text-[11px] uppercase leading-none tracking-spec text-muted;
+  }
+
+  .tag-chip {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-hair bg-white/[0.02] px-2 py-1 font-mono text-[11px] leading-none text-muted transition-colors duration-200;
+  }
+
+  .tag-chip:hover {
+    @apply border-gold/40 text-ink;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[40px] select-none items-center justify-center gap-2 rounded-sm border px-4 text-sm font-medium transition-[background-color,border-color,color,box-shadow] duration-200;
+  }
+
+  .btn-primary {
+    @apply btn border-gold bg-gold text-mask hover:border-[#E3C25A] hover:bg-[#E3C25A];
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.1), 0 8px 24px -12px rgba(212, 175, 55, 0.55);
+  }
+
+  .btn-ghost {
+    @apply btn border-hair bg-surface/80 text-ink hover:border-gold/60 hover:text-ink;
+  }
+
+  .btn-disabled {
+    @apply btn cursor-not-allowed border-dashed border-hair bg-transparent text-faint;
+  }
+
+  .btn-sm {
+    @apply min-h-[34px] px-3 text-[13px];
+  }
+}
