@@ -1,0 +1,46 @@
+{
+  "id": "PRJ-03",
+  "slug": "custom-pcb",
+  "order": 3,
+  "featured": false,
+  "period": "2026",
+  "links": {
+    "github": "#TODO_REPO_PCB",
+    "demo": null,
+    "certificate": null
+  },
+  "tr": {
+    "category": "PCB TASARIM & PROTOTİPLEME",
+    "title": "Özel PCB Tasarımı ve Ev İçi Üretim Süreci",
+    "role": "Devre Tasarımcısı",
+    "shortDesc": "Altium Designer ve EasyEDA üzerinde şematikten üretime, SMD/THT dizgili özel baskı devre kartı prototipleme çalışmaları.",
+    "details": [
+      "NE555 zamanlayıcı, MOSFET sürücü katları ve güç dağıtımı içeren özel devrelerin şematik çizimi, yerleşim (layout) optimizasyonu ve yol genişliği hesaplamaları.",
+      "Toner transfer ve kimyasal aşındırma yöntemleriyle sıfırdan tek/çift taraflı prototip kart üretimi.",
+      "1206 kılıf SMD ve THT bileşenlerin hassas lehimleme, süreklilik testi ve doğrulama süreçleri."
+    ],
+    "tags": [
+      "Altium Designer",
+      "EasyEDA",
+      "LTspice",
+      "1206 SMD / THT"
+    ]
+  },
+  "en": {
+    "category": "PCB DESIGN & PROTOTYPING",
+    "title": "Custom PCB Design & In-House Fabrication",
+    "role": "Circuit Designer",
+    "shortDesc": "End-to-end schematic capture, layout, chemical etching, and SMD/THT assembly of custom analog and timer-based PCBs.",
+    "details": [
+      "Designed schematics and PCB layouts in Altium Designer and EasyEDA incorporating NE555 timers, MOSFET driver stages, and power routing.",
+      "Fabricated functional prototypes in-house via toner transfer, chemical etching, and precision drilling.",
+      "Performed hand soldering, continuity testing, and hardware validation for 1206 SMD and THT components."
+    ],
+    "tags": [
+      "Altium Designer",
+      "EasyEDA",
+      "LTspice",
+      "1206 SMD / THT"
+    ]
+  }
+}

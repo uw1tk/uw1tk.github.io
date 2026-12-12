@@ -1,0 +1,52 @@
+{
+  "id": "PRJ-05",
+  "slug": "multi-rail-pdb",
+  "order": 5,
+  "featured": false,
+  "period": "2026",
+  "links": {
+    "github": "#TODO_REPO_TOOLS",
+    "demo": null,
+    "certificate": null
+  },
+  "tr": {
+    "category": "Güç Elektroniği / PCB Tasarımı",
+    "title": "Çok Kanallı DC-DC Güç Dağıtım Kartı (PDB) Prototipi",
+    "role": "Donanım & PCB Tasarımcısı",
+    "shortDesc": "18V batarya beslemesinden izole edilmiş çoklu 5V ve çift 3.3V gerilim rayları üreten, giriş ters polarite korumalı DC-DC güç dağıtım kartı şematik ve PCB prototipi.",
+    "details": [
+      "XT60 ana güç girişi ve P-kanal MOSFET (60V/3A) tabanlı ters polarite koruma katı ile 18V batarya beslemesi için güvenli güç girişi mimarisi tasarlandı.",
+      "Yüksek verimli 5V ana besleme hattı için senkron anahtarlamalı AP64500SP-13 buck dönüştürücü (3.6 uH güç endüktörü, harici kompanzasyon ağı ve çoklu 22 uF 1210 çıkış filtreleme) devresi kuruldu.",
+      "Gürültüye duyarlı kontrolcü ve çevre birimlerini ayırmak amacıyla iki bağımsız XL1509-3V3 buck regülatör katı (Schottky diyot B330A-13-F ve yüksek kapasiteli giriş/çıkış elektrolitik filtreleme) ile çift 3.3V çıkış hattı oluşturuldu.",
+      "Tüm şematik çizimi, malzeme listesi (BOM) seçimi, 2 pinli klemens çıkış arayüzleri ve montaj delikli 3D PCB yerleşimi Altium Designer ortamında tamamlandı."
+    ],
+    "tags": [
+      "Altium Designer",
+      "PCB Tasarımı",
+      "Güç Elektroniği",
+      "Buck Konvertör",
+      "DC-DC Regülasyon",
+      "Şematik"
+    ]
+  },
+  "en": {
+    "category": "Power Electronics / PCB Design",
+    "title": "Multi-Rail DC-DC Power Distribution Board (PDB) Prototype",
+    "role": "Hardware & PCB Designer",
+    "shortDesc": "Multi-rail DC-DC power distribution board schematic and PCB prototype regulating an 18V battery input into dedicated 5V and dual independent 3.3V rails with input reverse-polarity protection.",
+    "details": [
+      "Designed an 18V battery input stage via an XT60 connector paired with a P-channel MOSFET (60V/3A) reverse-polarity protection circuit.",
+      "Implemented a 5V synchronous step-down rail built around the AP64500SP-13 buck converter featuring a 3.6 uH power inductor, external compensation network, and parallel 22 uF 1210 output filtering.",
+      "Engineered two independent 3.3V output rails using separate XL1509-3V3 buck converters with B330A-13-F Schottky diodes and bulk electrolytic filtering to decouple noisy loads from logic peripherals.",
+      "Completed full schematic capture, component selection, screw-terminal output interfacing, and mechanical 3D PCB layout in Altium Designer."
+    ],
+    "tags": [
+      "Altium Designer",
+      "PCB Design",
+      "Power Electronics",
+      "Buck Converter",
+      "DC-DC Regulation",
+      "Schematic"
+    ]
+  }
+}

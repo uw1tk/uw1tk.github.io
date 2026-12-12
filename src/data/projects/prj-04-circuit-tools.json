@@ -1,0 +1,46 @@
+{
+  "id": "PRJ-04",
+  "slug": "circuit-tools",
+  "order": 4,
+  "featured": false,
+  "period": "2026",
+  "links": {
+    "github": "#TODO_REPO_TOOLS",
+    "demo": null,
+    "certificate": null
+  },
+  "tr": {
+    "category": "MÜHENDİSLİK YAZILIMI // PYTHON & WEB",
+    "title": "Devre Analizi ve Direnç Hesaplama Araçları",
+    "role": "Geliştirici",
+    "shortDesc": "Hedef direnç değerleri için seri/paralel kombinasyon hesaplayan Python GUI uygulaması ve interaktif Devre Teorisi çalışma platformu.",
+    "details": [
+      "Standart E-serisi dirençlerden hedef direnç değerine en yakın seri/paralel kombinasyonları otomatik hesaplayan grafik arayüzlü (GUI) Python ekip projesi.",
+      "Elektrik-Elektronik mühendisliği Devre Teorisi sınav hazırlığı için geliştirilen ve Vercel üzerinde yayınlanan interaktif web uygulaması.",
+      "NumPy, Matplotlib ve SymPy tabanlı mühendislik hesaplama ve doğrulama scriptleri."
+    ],
+    "tags": [
+      "Python",
+      "GUI",
+      "NumPy / SymPy",
+      "Web / Vercel"
+    ]
+  },
+  "en": {
+    "category": "ENGINEERING SOFTWARE // PYTHON & WEB",
+    "title": "Circuit Analysis & Target Resistor Utilities",
+    "role": "Developer",
+    "shortDesc": "Python GUI solver for series/parallel target resistor combinations alongside an interactive web study platform for Circuit Theory.",
+    "details": [
+      "Co-developed a Python GUI application that computes optimal series and parallel combinations of standard resistors to match target resistances.",
+      "Built and deployed an interactive Circuit Theory exam-prep web application on Vercel.",
+      "Developed engineering calculation and simulation verification scripts using NumPy, Matplotlib, and SymPy."
+    ],
+    "tags": [
+      "Python",
+      "GUI",
+      "NumPy / SymPy",
+      "Web / Vercel"
+    ]
+  }
+}

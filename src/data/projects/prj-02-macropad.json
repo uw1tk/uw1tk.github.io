@@ -1,0 +1,46 @@
+{
+  "id": "PRJ-02",
+  "slug": "macropad",
+  "order": 2,
+  "featured": false,
+  "period": "2026",
+  "links": {
+    "github": "#TODO_REPO_MACROPAD",
+    "demo": null,
+    "certificate": null
+  },
+  "tr": {
+    "category": "GÖMÜLÜ DONANIM // KİŞİSEL PROJE",
+    "title": "Kablosuz 8 Tuşlu Mekanik Macropad",
+    "role": "Donanım & Yazılım Geliştirici",
+    "shortDesc": "Raspberry Pi Pico 2 W tabanlı, batarya yönetimi ve MOSFET güç korumasına sahip özel 4x2 mekanik kontrol ünitesi.",
+    "details": [
+      "Raspberry Pi Pico 2 W mikrodenetleyicisi üzerine kurulu, kablosuz çalışabilen 4x2 matris düzeninde programlanabilir mekanik macropad tasarımı.",
+      "TP4056 tabanlı Li-Ion şarj devresi ve ters akım/güç koruması için MOSFET anahtarlama devresi entegrasyonu.",
+      "Donanım ölçülerine tam uyumlu, 3D baskı ile üretilecek özel mekanik kasa tasarımı."
+    ],
+    "tags": [
+      "Raspberry Pi Pico 2 W",
+      "TP4056",
+      "MOSFET Koruma",
+      "Gömülü Sistemler"
+    ]
+  },
+  "en": {
+    "category": "EMBEDDED HARDWARE // PERSONAL",
+    "title": "Wireless 8-Key Mechanical Macropad",
+    "role": "Hardware & Firmware Developer",
+    "shortDesc": "Custom 4x2 wireless mechanical macropad powered by Raspberry Pi Pico 2 W with Li-Ion charging and MOSFET power protection.",
+    "details": [
+      "Engineered a wireless 4x2 programmable mechanical macropad built around the Raspberry Pi Pico 2 W microcontroller.",
+      "Integrated a TP4056 battery charging stage paired with a MOSFET power-path protection circuit.",
+      "Designed a custom 3D-printable mechanical enclosure tailored to board clearances and switch matrices."
+    ],
+    "tags": [
+      "Raspberry Pi Pico 2 W",
+      "TP4056",
+      "MOSFET Protection",
+      "Embedded"
+    ]
+  }
+}

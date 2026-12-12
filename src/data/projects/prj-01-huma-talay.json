@@ -1,0 +1,46 @@
+{
+  "id": "PRJ-01",
+  "slug": "huma-talay",
+  "order": 1,
+  "featured": true,
+  "period": "Teknofest 2025 MAVİ VATAN",
+  "links": {
+    "github": null,
+    "demo": null,
+    "certificate": "#TODO_CERT_LINK"
+  },
+  "tr": {
+    "category": "SAVUNMA & YARIŞMA // FİNALİST",
+    "title": "HÜMA TALAY — Su Altı Roket Elektronik Sistemi",
+    "role": "Elektronik Alt Ekip Üyesi",
+    "shortDesc": "ROKETSAN koordinatörlüğünde düzenlenen Su Altı Roket Yarışması'nda finalist statüsü kazanan sistemin elektronik entegrasyon ve teknik raporlama süreçleri.",
+    "details": [
+      "Teknofest 2025 MAVİ VATAN kapsamında ROKETSAN koordinatörlüğünde düzenlenen Su Altı Roket Yarışması'nda finalist olan projede elektronik sistem entegrasyonunu üstlendim.",
+      "Yarışma isterlerine ve güvenlik kriterlerine tam uyumlu teknik dokümantasyon ve tasarım raporlama süreçlerini bizzat yürüttüm.",
+      "Alt sistemler arası donanım koordinasyonu ve saha test doğrulamalarında aktif görev aldım."
+    ],
+    "tags": [
+      "Sistem Entegrasyonu",
+      "Teknik Raporlama",
+      "Teknofest Finalist",
+      "Donanım"
+    ]
+  },
+  "en": {
+    "category": "DEFENSE & COMPETITION // FINALIST",
+    "title": "HÜMA TALAY — Underwater Rocket Electronics System",
+    "role": "Electronics Sub-Team Member",
+    "shortDesc": "Electronic system integration and technical documentation for a finalist project in the Underwater Rocket Competition coordinated by ROKETSAN.",
+    "details": [
+      "Led electronic system integration for the finalist TALAY project in the Underwater Rocket Competition coordinated by ROKETSAN under Teknofest 2025 MAVİ VATAN.",
+      "Authored and managed technical design documentation and reports strictly aligned with competition requirements.",
+      "Coordinated cross-subsystem hardware interfaces and field verification checks."
+    ],
+    "tags": [
+      "System Integration",
+      "Technical Reporting",
+      "Teknofest Finalist",
+      "Hardware"
+    ]
+  }
+}

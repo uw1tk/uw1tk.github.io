@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
-import { ArrowUpRight, Award, Github, ScanSearch } from 'lucide-react';
+import { ArrowUpRight, Award, ExternalLink, Github, ScanSearch } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import { isPlaceholder } from '../../utils/helpers';
 import SectionHeader from '../ui/SectionHeader.jsx';
 import SmartLink from '../ui/SmartLink.jsx';
 import Reveal from '../ui/Reveal.jsx';
@@ -9,6 +10,11 @@ import ProjectModal from './ProjectModal.jsx';
 function ProjectCard({ project, onInspect }) {
   const { t, ui, meta } = useLanguage();
   const featured = project.featured;
+  const certHref = !isPlaceholder(project.certificateUrl)
+    ? project.certificateUrl
+    : !isPlaceholder(meta.teknofestCertUrl) && featured
+      ? meta.teknofestCertUrl
+      : project.certificateUrl ?? (featured ? meta.teknofestCertUrl : null);
 
   const stop = (e) => e.stopPropagation();
 
@@ -85,8 +91,13 @@ function ProjectCard({ project, onInspect }) {
                 {t.ui.viewRepo}
               </SmartLink>
             )}
-            {featured && (
-              <SmartLink href={meta.teknofestCertUrl} icon={Award} size="sm" ariaLabel={ui.certificate}>
+            {project.demoUrl && (
+              <SmartLink href={project.demoUrl} icon={ExternalLink} size="sm" ariaLabel={`${ui.demo} — ${project.id}`}>
+                {ui.demo}
+              </SmartLink>
+            )}
+            {certHref !== null && (
+              <SmartLink href={certHref} icon={Award} size="sm" ariaLabel={ui.certificate}>
                 {ui.certificate}
               </SmartLink>
             )}

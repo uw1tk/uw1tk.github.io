@@ -1,0 +1,134 @@
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/data/projects
+    format: json
+    filename: "{fields.id}-{fields.slug}.json"
+    view:
+      primary: id
+      fields: [order, id, slug, period, featured]
+      sort: [order, id, period]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: id
+        label: Project ID
+        type: string
+        description: "Datasheet identifier code (e.g. PRJ-05)"
+        required: true
+
+      - name: slug
+        label: File Slug
+        type: string
+        description: "Short URL-safe slug used for the JSON filename (e.g. macropad, custom-pcb)"
+        required: true
+
+      - name: order
+        label: Display Order
+        type: number
+        description: "Ascending display order in the Projects grid (1 appears first)"
+        required: true
+        default: 1
+        options:
+          min: 1
+
+      - name: featured
+        label: Featured (Flagship Layout)
+        type: boolean
+        description: "Span full width across two columns with flagship preview bullets"
+        default: false
+
+      - name: period
+        label: Year / Period
+        type: string
+        description: "Year, timeline, or competition label (e.g. 2026 or Teknofest 2025 MAVİ VATAN)"
+        required: true
+
+      - name: links
+        label: External Links
+        type: object
+        description: "Leave blank to hide a link button, or enter #TODO_... for a disabled 'coming soon' badge"
+        fields:
+          - name: github
+            label: GitHub Repository URL
+            type: string
+          - name: demo
+            label: Live Demo URL
+            type: string
+          - name: certificate
+            label: Certificate / Award URL
+            type: string
+
+      - name: tr
+        label: Turkish Content (TR)
+        type: object
+        fields:
+          - name: category
+            label: Category Header (TR)
+            type: string
+            description: "Uppercase datasheet category (e.g. GÖMÜLÜ DONANIM // KİŞİSEL PROJE)"
+            required: true
+          - name: title
+            label: Project Title (TR)
+            type: string
+            required: true
+          - name: role
+            label: Role (TR)
+            type: string
+            description: "Your role on the project (e.g. Donanım & Yazılım Geliştirici)"
+            required: true
+          - name: shortDesc
+            label: Short Summary (TR)
+            type: text
+            description: "Concise summary shown on the project card and modal §1 Scope section"
+            required: true
+          - name: details
+            label: Technical Highlights / Details (TR)
+            type: text
+            list: true
+            description: "Ordered technical bullet points shown in modal §2 (and top 3 on featured card)"
+            required: true
+          - name: tags
+            label: Tech Stack Tags (TR)
+            type: string
+            list: true
+            description: "Technology and hardware chips displayed on the card and modal §3"
+            required: true
+
+      - name: en
+        label: English Content (EN)
+        type: object
+        fields:
+          - name: category
+            label: Category Header (EN)
+            type: string
+            description: "Uppercase datasheet category (e.g. EMBEDDED HARDWARE // PERSONAL)"
+            required: true
+          - name: title
+            label: Project Title (EN)
+            type: string
+            required: true
+          - name: role
+            label: Role (EN)
+            type: string
+            description: "Your role on the project (e.g. Hardware & Firmware Developer)"
+            required: true
+          - name: shortDesc
+            label: Short Summary (EN)
+            type: text
+            description: "Concise summary shown on the project card and modal §1 Scope section"
+            required: true
+          - name: details
+            label: Technical Highlights / Details (EN)
+            type: text
+            list: true
+            description: "Ordered technical bullet points shown in modal §2 (and top 3 on featured card)"
+            required: true
+          - name: tags
+            label: Tech Stack Tags (EN)
+            type: string
+            list: true
+            description: "Technology and hardware chips displayed on the card and modal §3"
+            required: true

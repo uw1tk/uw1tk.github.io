@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Award, Github, X } from 'lucide-react';
+import { Award, ExternalLink, Github, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import { isPlaceholder } from '../../utils/helpers';
 import SmartLink from '../ui/SmartLink.jsx';
 
 const FOCUSABLE =
@@ -59,6 +60,12 @@ function ModalBody({ project, onClose }) {
     { k: ui.period, v: project.period },
     { k: ui.category, v: project.category },
   ];
+
+  const certHref = !isPlaceholder(project.certificateUrl)
+    ? project.certificateUrl
+    : !isPlaceholder(meta.teknofestCertUrl) && project.featured
+      ? meta.teknofestCertUrl
+      : project.certificateUrl ?? (project.featured ? meta.teknofestCertUrl : null);
 
   return (
     <motion.div
@@ -161,8 +168,13 @@ function ModalBody({ project, onClose }) {
                 {t.ui.viewRepo}
               </SmartLink>
             )}
-            {project.featured && (
-              <SmartLink href={meta.teknofestCertUrl} icon={Award} size="sm" ariaLabel={ui.certificate}>
+            {project.demoUrl && (
+              <SmartLink href={project.demoUrl} icon={ExternalLink} size="sm" ariaLabel={ui.demo}>
+                {ui.demo}
+              </SmartLink>
+            )}
+            {certHref !== null && (
+              <SmartLink href={certHref} icon={Award} size="sm" ariaLabel={ui.certificate}>
                 {ui.certificate}
               </SmartLink>
             )}

@@ -1,3 +1,47 @@
+const projectModules = import.meta.glob('./projects/*.json', { eager: true });
+
+const rawProjects = Object.values(projectModules)
+  .map((mod) => mod.default ?? mod)
+  .sort((a, b) => {
+    const orderDiff = (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER);
+    return orderDiff !== 0 ? orderDiff : String(a.id ?? '').localeCompare(String(b.id ?? ''));
+  });
+
+function normalizeLink(url) {
+  if (typeof url !== 'string') return null;
+  const trimmed = url.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function normalizeStringList(items) {
+  if (!Array.isArray(items)) return null;
+  return items.map((item) => (typeof item === 'string' ? item.trim() : '')).filter(Boolean);
+}
+
+function mapProjectsForLocale(lang) {
+  const fallbackLang = lang === 'tr' ? 'en' : 'tr';
+
+  return rawProjects.map((project) => {
+    const localized = project[lang] ?? {};
+    const fallback = project[fallbackLang] ?? {};
+
+    return {
+      id: project.id,
+      featured: Boolean(project.featured),
+      category: localized.category ?? fallback.category ?? '',
+      title: localized.title ?? fallback.title ?? '',
+      role: localized.role ?? fallback.role ?? '',
+      period: localized.period ?? project.period ?? fallback.period ?? '',
+      shortDesc: localized.shortDesc ?? localized.summary ?? fallback.shortDesc ?? fallback.summary ?? '',
+      details: normalizeStringList(localized.details) ?? normalizeStringList(fallback.details) ?? [],
+      tags: normalizeStringList(localized.tags) ?? normalizeStringList(fallback.tags) ?? [],
+      repoUrl: normalizeLink(project.links?.github ?? project.repoUrl),
+      demoUrl: normalizeLink(project.links?.demo ?? project.demoUrl),
+      certificateUrl: normalizeLink(project.links?.certificate ?? project.certificateUrl),
+    };
+  });
+}
+
 export const portfolioData = {
   meta: {
     name: "Ümit Karakuş",
@@ -55,72 +99,7 @@ export const portfolioData = {
           tags: ["SMT / THT", "Kalite Kontrol (QC)", "Konformal Kaplama", "IFS ERP"]
         }
       ],
-      projects: [
-        {
-          id: "PRJ-01",
-          featured: true,
-          category: "SAVUNMA & YARIŞMA // FİNALİST",
-          title: "HÜMA TALAY — Su Altı Roket Elektronik Sistemi",
-          role: "Elektronik Alt Ekip Üyesi",
-          period: "Teknofest 2025 MAVİ VATAN",
-          shortDesc: "ROKETSAN koordinatörlüğünde düzenlenen Su Altı Roket Yarışması'nda finalist statüsü kazanan sistemin elektronik entegrasyon ve teknik raporlama süreçleri.",
-          details: [
-            "Teknofest 2025 MAVİ VATAN kapsamında ROKETSAN koordinatörlüğünde düzenlenen Su Altı Roket Yarışması'nda finalist olan projede elektronik sistem entegrasyonunu üstlendim.",
-            "Yarışma isterlerine ve güvenlik kriterlerine tam uyumlu teknik dokümantasyon ve tasarım raporlama süreçlerini bizzat yürüttüm.",
-            "Alt sistemler arası donanım koordinasyonu ve saha test doğrulamalarında aktif görev aldım."
-          ],
-          tags: ["Sistem Entegrasyonu", "Teknik Raporlama", "Teknofest Finalist", "Donanım"],
-          repoUrl: null
-        },
-        {
-          id: "PRJ-02",
-          featured: false,
-          category: "GÖMÜLÜ DONANIM // KİŞİSEL PROJE",
-          title: "Kablosuz 8 Tuşlu Mekanik Macropad",
-          role: "Donanım & Yazılım Geliştirici",
-          period: "2026",
-          shortDesc: "Raspberry Pi Pico 2 W tabanlı, batarya yönetimi ve MOSFET güç korumasına sahip özel 4x2 mekanik kontrol ünitesi.",
-          details: [
-            "Raspberry Pi Pico 2 W mikrodenetleyicisi üzerine kurulu, kablosuz çalışabilen 4x2 matris düzeninde programlanabilir mekanik macropad tasarımı.",
-            "TP4056 tabanlı Li-Ion şarj devresi ve ters akım/güç koruması için MOSFET anahtarlama devresi entegrasyonu.",
-            "Donanım ölçülerine tam uyumlu, 3D baskı ile üretilecek özel mekanik kasa tasarımı."
-          ],
-          tags: ["Raspberry Pi Pico 2 W", "TP4056", "MOSFET Koruma", "Gömülü Sistemler"],
-          repoUrl: "#TODO_REPO_MACROPAD"
-        },
-        {
-          id: "PRJ-03",
-          featured: false,
-          category: "PCB TASARIM & PROTOTİPLEME",
-          title: "Özel PCB Tasarımı ve Ev İçi Üretim Süreci",
-          role: "Devre Tasarımcısı",
-          period: "2026",
-          shortDesc: "Altium Designer ve EasyEDA üzerinde şematikten üretime, SMD/THT dizgili özel baskı devre kartı prototipleme çalışmaları.",
-          details: [
-            "NE555 zamanlayıcı, MOSFET sürücü katları ve güç dağıtımı içeren özel devrelerin şematik çizimi, yerleşim (layout) optimizasyonu ve yol genişliği hesaplamaları.",
-            "Toner transfer ve kimyasal aşındırma yöntemleriyle sıfırdan tek/çift taraflı prototip kart üretimi.",
-            "1206 kılıf SMD ve THT bileşenlerin hassas lehimleme, süreklilik testi ve doğrulama süreçleri."
-          ],
-          tags: ["Altium Designer", "EasyEDA", "LTspice", "1206 SMD / THT"],
-          repoUrl: "#TODO_REPO_PCB"
-        },
-        {
-          id: "PRJ-04",
-          featured: false,
-          category: "MÜHENDİSLİK YAZILIMI // PYTHON & WEB",
-          title: "Devre Analizi ve Direnç Hesaplama Araçları",
-          role: "Geliştirici",
-          period: "2026",
-          shortDesc: "Hedef direnç değerleri için seri/paralel kombinasyon hesaplayan Python GUI uygulaması ve interaktif Devre Teorisi çalışma platformu.",
-          details: [
-            "Standart E-serisi dirençlerden hedef direnç değerine en yakın seri/paralel kombinasyonları otomatik hesaplayan grafik arayüzlü (GUI) Python ekip projesi.",
-            "Elektrik-Elektronik mühendisliği Devre Teorisi sınav hazırlığı için geliştirilen ve Vercel üzerinde yayınlanan interaktif web uygulaması.",
-            "NumPy, Matplotlib ve SymPy tabanlı mühendislik hesaplama ve doğrulama scriptleri."
-          ],
-          tags: ["Python", "GUI", "NumPy / SymPy", "Web / Vercel"],
-          repoUrl: "#TODO_REPO_TOOLS"
-        }
-      ],
+      projects: mapProjectsForLocale('tr'),
       certificates: [
         {
           title: "TEKNOFEST Başarı Sertifikası — 2025",
@@ -205,72 +184,7 @@ export const portfolioData = {
           tags: ["SMT / THT", "Quality Control (QC)", "Conformal Coating", "IFS ERP"]
         }
       ],
-      projects: [
-        {
-          id: "PRJ-01",
-          featured: true,
-          category: "DEFENSE & COMPETITION // FINALIST",
-          title: "HÜMA TALAY — Underwater Rocket Electronics System",
-          role: "Electronics Sub-Team Member",
-          period: "Teknofest 2025 MAVİ VATAN",
-          shortDesc: "Electronic system integration and technical documentation for a finalist project in the Underwater Rocket Competition coordinated by ROKETSAN.",
-          details: [
-            "Led electronic system integration for the finalist TALAY project in the Underwater Rocket Competition coordinated by ROKETSAN under Teknofest 2025 MAVİ VATAN.",
-            "Authored and managed technical design documentation and reports strictly aligned with competition requirements.",
-            "Coordinated cross-subsystem hardware interfaces and field verification checks."
-          ],
-          tags: ["System Integration", "Technical Reporting", "Teknofest Finalist", "Hardware"],
-          repoUrl: null
-        },
-        {
-          id: "PRJ-02",
-          featured: false,
-          category: "EMBEDDED HARDWARE // PERSONAL",
-          title: "Wireless 8-Key Mechanical Macropad",
-          role: "Hardware & Firmware Developer",
-          period: "2026",
-          shortDesc: "Custom 4x2 wireless mechanical macropad powered by Raspberry Pi Pico 2 W with Li-Ion charging and MOSFET power protection.",
-          details: [
-            "Engineered a wireless 4x2 programmable mechanical macropad built around the Raspberry Pi Pico 2 W microcontroller.",
-            "Integrated a TP4056 battery charging stage paired with a MOSFET power-path protection circuit.",
-            "Designed a custom 3D-printable mechanical enclosure tailored to board clearances and switch matrices."
-          ],
-          tags: ["Raspberry Pi Pico 2 W", "TP4056", "MOSFET Protection", "Embedded"],
-          repoUrl: "#TODO_REPO_MACROPAD"
-        },
-        {
-          id: "PRJ-03",
-          featured: false,
-          category: "PCB DESIGN & PROTOTYPING",
-          title: "Custom PCB Design & In-House Fabrication",
-          role: "Circuit Designer",
-          period: "2026",
-          shortDesc: "End-to-end schematic capture, layout, chemical etching, and SMD/THT assembly of custom analog and timer-based PCBs.",
-          details: [
-            "Designed schematics and PCB layouts in Altium Designer and EasyEDA incorporating NE555 timers, MOSFET driver stages, and power routing.",
-            "Fabricated functional prototypes in-house via toner transfer, chemical etching, and precision drilling.",
-            "Performed hand soldering, continuity testing, and hardware validation for 1206 SMD and THT components."
-          ],
-          tags: ["Altium Designer", "EasyEDA", "LTspice", "1206 SMD / THT"],
-          repoUrl: "#TODO_REPO_PCB"
-        },
-        {
-          id: "PRJ-04",
-          featured: false,
-          category: "ENGINEERING SOFTWARE // PYTHON & WEB",
-          title: "Circuit Analysis & Target Resistor Utilities",
-          role: "Developer",
-          period: "2026",
-          shortDesc: "Python GUI solver for series/parallel target resistor combinations alongside an interactive web study platform for Circuit Theory.",
-          details: [
-            "Co-developed a Python GUI application that computes optimal series and parallel combinations of standard resistors to match target resistances.",
-            "Built and deployed an interactive Circuit Theory exam-prep web application on Vercel.",
-            "Developed engineering calculation and simulation verification scripts using NumPy, Matplotlib, and SymPy."
-          ],
-          tags: ["Python", "GUI", "NumPy / SymPy", "Web / Vercel"],
-          repoUrl: "#TODO_REPO_TOOLS"
-        }
-      ],
+      projects: mapProjectsForLocale('en'),
       certificates: [
         {
           title: "TEKNOFEST Certificate of Achievement — 2025",
