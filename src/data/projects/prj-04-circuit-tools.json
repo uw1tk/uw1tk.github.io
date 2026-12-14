@@ -5,9 +5,7 @@
   "featured": false,
   "period": "2026",
   "links": {
-    "github": "#TODO_REPO_TOOLS",
-    "demo": null,
-    "certificate": null
+    "github": "https://github.com/uw1tk/resistor-combination-calculator"
   },
   "tr": {
     "category": "MÜHENDİSLİK YAZILIMI // PYTHON & WEB",
